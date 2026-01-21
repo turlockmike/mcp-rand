@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/mcp-rand.svg)](https://www.npmjs.com/package/mcp-rand)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
 
-A Model Context Protocol (MCP) server providing various random generation utilities, including UUID, numbers, strings, passwords, Gaussian distribution, dice rolling, and card drawing.
+A Model Context Protocol (MCP) server providing various random generation utilities, including UUID, numbers, strings, passwords, diceware passphrases, Gaussian distribution, dice rolling, and card drawing.
 
 <a href="https://glama.ai/mcp/servers/ccd6b0hni8"><img width="380" height="200" src="https://glama.ai/mcp/servers/ccd6b0hni8/badge" alt="Rand MCP server" /></a>
 
@@ -51,6 +51,15 @@ npm install -g mcp-rand
 - Ensures at least one character from each type (uppercase, lowercase, numbers, special)
 - Configurable length (minimum 8, default 16)
 - WARNING: While passwords are generated locally, it's recommended to use a dedicated password manager
+
+### Diceware Passphrase Generator
+- Generates memorable passphrases using the Diceware method
+- Uses the EFF Large Wordlist (7776 words, ~12.9 bits of entropy per word)
+- Configurable word count (3-10 words, default 6 for ~77 bits of entropy)
+- Customizable separator (default: space)
+- Optional capitalization of each word
+- Perfect for creating strong, memorable passwords
+- Source: [EFF Wordlists for Random Passphrases](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
 
 ### Dice Roller
 - Roll multiple dice using standard dice notation
@@ -120,6 +129,19 @@ const password = await client.callTool('generate_password', {
   length: 20
 });
 console.log(password); // e.g., "aB9#cD8$eF7@gH6*iJ5"
+
+// Generate diceware passphrase
+const passphrase = await client.callTool('generate_diceware', {
+  wordCount: 6,
+  separator: '-',
+  capitalize: true
+});
+console.log(passphrase);
+/* Output example:
+Correct-Horse-Battery-Staple-Abacus-Zebra
+
+(6 words, ~77 bits of entropy)
+*/
 
 // Roll dice
 const rolls = await client.callTool('roll_dice', {
