@@ -11,7 +11,8 @@ import {
   generateStringHandler,
   generatePasswordHandler,
   rollDiceHandler,
-  drawCardsHandler
+  drawCardsHandler,
+  currentTimestampHandler
 } from './handlers/index.js';
 
 async function registerHandlers(registry: HandlerRegistry): Promise<void> {
@@ -23,6 +24,7 @@ async function registerHandlers(registry: HandlerRegistry): Promise<void> {
   registry.register('tools/call', 'generate_password', generatePasswordHandler as Handler);
   registry.register('tools/call', 'roll_dice', rollDiceHandler as Handler);
   registry.register('tools/call', 'draw_cards', drawCardsHandler as Handler);
+  registry.register('tools/call', 'current_timestamp', currentTimestampHandler as Handler);
 }
 
 async function main() {
